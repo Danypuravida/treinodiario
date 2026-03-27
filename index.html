@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Execução Estratégica — Danielle</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #fffdf9;
+      --ink: #1f1a17;
+      --muted: #6f655f;
+      --line: #ddd2c8;
+      --accent: #7a4b2a;
+      --accent-2: #b3774d;
+      --soft: #efe4da;
+      --success: #295c42;
+      --warning: #8a5a12;
+      --shadow: 0 10px 30px rgba(48, 33, 22, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #fff8f1 0, transparent 28%),
+        radial-gradient(circle at bottom right, #f0e3d6 0, transparent 24%),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(122,75,42,0.12), rgba(179,119,77,0.08)), var(--card);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 28px;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3, h4 { margin: 0; }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.04;
+      margin-bottom: 14px;
+      max-width: 11ch;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .mini-card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 13px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .mini-card span {
+      font-size: 18px;
+      font-weight: 600;
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title .tag {
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--soft);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fffaf5;
+    }
+
+    .timeline-item .time {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 15px;
+    }
+
+    .timeline-item h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill-row, .bullet-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--ink);
+      font-size: 14px;
+      border: 1px solid #e8d7c9;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fffaf6;
+      display: flex;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .checklist .dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      flex: 0 0 auto;
+    }
+
+    .checklist strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fffaf6;
+    }
+
+    .kpi small {
+      display: block;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 11px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .kpi strong {
+      font-size: 20px;
+      line-height: 1.2;
+      display: block;
+    }
+
+    .qa {
+      display: grid;
+      gap: 12px;
+    }
+
+    .qa .q {
+      border-left: 4px solid var(--accent-2);
+      padding: 10px 0 10px 14px;
+    }
+
+    .qa .q strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .operational-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .flow-step {
+      background: #fffaf5;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-step::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -40% auto;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(179,119,77,0.12), transparent 65%);
+      pointer-events: none;
+    }
+
+    .flow-step span {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .flow-step h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .flow-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, rgba(122,75,42,0.12), rgba(255,255,255,0.5));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .quote-box p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .principle {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fffaf6;
+    }
+
+    .principle h4 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 0 6px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .operational-flow,
+      .principles,
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .span-8, .span-7, .span-6, .span-5, .span-4 {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 16px; }
+      .hero { padding: 24px; }
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Sistema de execução estratégica</div>
+        <h1>Rotina, indicadores e inteligência operacional</h1>
+        <p>
+          Um painel visual para sustentar disciplina, crescimento profissional, produção de ativos e tomada de decisão com mais clareza. A estrutura foi organizada por frequência: diária, semanal, mensal e por operação/jogo.
+        </p>
+      </div>
+      <div class="hero-side">
+        <div class="mini-card">
+          <strong>Meta central</strong>
+          <span>Construir a rota para R$ 10 mil com consistência, ativos e posicionamento estratégico.</span>
+        </div>
+        <div class="mini-card">
+          <strong>Tríade mínima diária</strong>
+          <span>1 ação de carreira/dinheiro + 1 ação física + 1 ação de organização mental.</span>
+        </div>
+        <div class="mini-card">
+          <strong>Pergunta-base</strong>
+          <span>Hoje você cresceu ou só evitou desconforto?</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card span-7">
+        <div class="section-title">
+          <h2>Rotina diária</h2>
+          <span class="tag">diariamente</span>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="time">Manhã</div>
+            <div>
+              <h3>Estruturação interna</h3>
+              <p>Meditação, estudo, leitura e escrita terapêutica/autoral. A manhã existe para alinhamento interno antes da ação externa.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="time">14h às 18h</div>
+            <div>
+              <h3>Bloco de produção profunda</h3>
+              <p>Prioridade absoluta para criação de ativos profissionais: relatórios, propostas, projetos, análises e qualquer material que sustente a meta financeira.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="time">1 hora</div>
+            <div>
+              <h3>Treino mental — Caderno 7</h3>
+              <p>15 min de raciocínio, 20 min de modelos mentais, 15 min de comunicação didática e 10 min de aplicação prática na operação.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-5">
+        <div class="section-title">
+          <h2>Meta mínima do dia</h2>
+          <span class="tag">não negociável</span>
+        </div>
+        <div class="pill-row">
+          <div class="pill">1 ação de dinheiro / carreira</div>
+          <div class="pill">1 ação física / treino</div>
+          <div class="pill">1 ação de organização mental</div>
+        </div>
+        <div style="height:16px"></div>
+        <div class="quote-box">
+          <p>Sem essa tríade, o dia pode até ter sido corrido — mas não foi estratégico.</p>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <div class="section-title">
+          <h2>Check-in diário</h2>
+          <span class="tag">respostas do dia</span>
+        </div>
+        <div class="qa">
+          <div class="q"><strong>1. O que eu fiz hoje que me aproximou de dinheiro ou crescimento?</strong><div class="muted">Registrar ação concreta, não intenção.</div></div>
+          <div class="q"><strong>2. O que eu evitei fazer?</strong><div class="muted">Nomear o ponto de fuga sem floreio.</div></div>
+          <div class="q"><strong>3. Isso foi por falta de tempo ou desconforto?</strong><div class="muted">Separar desculpa logística de trava emocional.</div></div>
+          <div class="q"><strong>4. Qual foi minha maior distração hoje?</strong><div class="muted">Identificar o dreno principal de foco.</div></div>
+          <div class="q"><strong>5. Eu agi como profissional estratégica ou operacional?</strong><div class="muted">Julgar a qualidade da presença, não só o volume de ação.</div></div>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <div class="section-title">
+          <h2>Pergunta final do dia</h2>
+          <span class="tag">verdade crua</span>
+        </div>
+        <div class="quote-box">
+          <p>“Hoje eu me comportei como alguém que quer crescer ou como alguém que evitou o desconforto?”</p>
+        </div>
+        <div style="height:16px"></div>
+        <ul class="checklist">
+          <li>
+            <span class="dot"></span>
+            <div>
+              <strong>Use a resposta para ajustar o dia seguinte</strong>
+              <div class="muted">A pergunta não é contemplativa. Ela existe para produzir correção de rota.</div>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card span-12">
+        <div class="section-title">
+          <h2>Avaliação semanal</h2>
+          <span class="tag">semanalmente</span>
+        </div>
+        <div class="checklist">
+          <li>
+            <span class="dot"></span>
+            <div>
+              <strong>Revisão de ativos</strong>
+              <div class="muted">Verificar se foi produzido algum material real de valor: análise, relatório, proposta, estrutura, melhoria ou documento que sustente crescimento salarial e posicionamento.</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <strong>Treino de oratória</strong>
+              <div class="muted">Gravar-se explicando uma operação, uma falha ou uma solução. O objetivo é ganhar musculatura executiva e clareza verbal.</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <strong>Check de decisão</strong>
+              <div class="muted">Aplicar as regras de decisão para separar o que aumenta renda e posicionamento do que só amplia carga operacional.</div>
+            </div>
+          </li>
+        </div>
+      </article>
+
+      <article class="card span-8">
+        <div class="section-title">
+          <h2>Indicadores de evolução</h2>
+          <span class="tag">quatro eixos</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <small>Foco</small>
+            <strong>Quantos dias o bloco das 14h às 18h foi realmente protegido?</strong>
+          </div>
+          <div class="kpi">
+            <small>Regulação</small>
+            <strong>Quantos episódios de reatividade emocional houve? Quantas vezes você pausou antes de agir?</strong>
+          </div>
+          <div class="kpi">
+            <small>Comunicação</small>
+            <strong>Em quantas situações você se posicionou com clareza em vez de guardar sentimento?</strong>
+          </div>
+          <div class="kpi">
+            <small>Ativos</small>
+            <strong>Quais materiais concretos foram finalizados e podem ser apresentados como entrega?</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <div class="section-title">
+          <h2>Filtro da semana</h2>
+          <span class="tag">decisão</span>
+        </div>
+        <ul class="checklist">
+          <li><span class="dot"></span><div><strong>Isso aumenta renda?</strong><div class="muted">Se sim, ganha prioridade.</div></div></li>
+          <li><span class="dot"></span><div><strong>Isso me posiciona melhor?</strong><div class="muted">Se sim, protege espaço na agenda.</div></div></li>
+          <li><span class="dot"></span><div><strong>Isso só me ocupa?</strong><div class="muted">Se sim, precisa ser questionado.</div></div></li>
+        </ul>
+      </article>
+
+      <article class="card span-6">
+        <div class="section-title">
+          <h2>Planejamento mensal</h2>
+          <span class="tag">mensalmente</span>
+        </div>
+        <ul class="checklist">
+          <li>
+            <span class="dot"></span>
+            <div>
+              <strong>Revisão de metas</strong>
+              <div class="muted">Avaliar a distância entre a posição atual e a meta de R$ 10 mil mensais.</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <strong>Gestão de pessoas</strong>
+              <div class="muted">Realizar ao menos um feedback estruturado para supervisores e mapear novos talentos, com foco em formar 20 supervisores no ano.</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <strong>Treinamentos</strong>
+              <div class="muted">Seguir o calendário de reciclagem e treinamento de SAC e Supervisão sem depender só da urgência operacional.</div>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card span-6">
+        <div class="section-title">
+          <h2>Perguntas mensais</h2>
+          <span class="tag">revisão de carreira</span>
+        </div>
+        <div class="qa">
+          <div class="q"><strong>Quais gargalos operacionais se repetiram no mês?</strong></div>
+          <div class="q"><strong>Onde o processo está frágil ou inexistente?</strong></div>
+          <div class="q"><strong>O que hoje eu faço melhor do que no mês passado?</strong></div>
+        </div>
+      </article>
+
+      <article class="card span-12">
+        <div class="section-title">
+          <h2>Inteligência operacional por jogo</h2>
+          <span class="tag">a cada operação</span>
+        </div>
+        <div class="operational-flow">
+          <div class="flow-step">
+            <span>Pré-jogo</span>
+            <h3>Briefing</h3>
+            <p>Realizar briefing individual com supervisores e coletivo com staffs. A intenção é alinhar clareza, responsabilidade e leitura de cenário antes da pressão começar.</p>
+          </div>
+          <div class="flow-step">
+            <span>Durante o jogo</span>
+            <h3>Rádio mudo</h3>
+            <p>Observar padrões, dashboards e pontos de pressão. Intervir apenas em problemas críticos, direcionando o supervisor geral em vez de centralizar tudo em você.</p>
+          </div>
+          <div class="flow-step">
+            <span>Pós-jogo</span>
+            <h3>Flash report</h3>
+            <p>Enviar feedback rápido aos supervisores com acertos, erros, recorrências e ajustes esperados para o próximo cenário.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-7">
+        <div class="section-title">
+          <h2>Log de inteligência operacional</h2>
+          <span class="tag">caderno 3</span>
+        </div>
+        <ul class="checklist">
+          <li><span class="dot"></span><div><strong>Contexto e volume de público</strong><div class="muted">Registrar o cenário para interpretar os dados com honestidade.</div></div></li>
+          <li><span class="dot"></span><div><strong>Complexidades e incidentes relevantes</strong><div class="muted">Mapear o que tensionou a operação e por quê.</div></div></li>
+          <li><span class="dot"></span><div><strong>Decisões tomadas e impacto gerado</strong><div class="muted">Conectar ação e consequência, não só relatar ocorrência.</div></div></li>
+          <li><span class="dot"></span><div><strong>Aprendizados e processo</strong><div class="muted">Responder: como criar um processo para que os erros não se repitam?</div></div></li>
+        </ul>
+      </article>
+
+      <article class="card span-5">
+        <div class="section-title">
+          <h2>Check anti-autoengano</h2>
+          <span class="tag">na operação</span>
+        </div>
+        <div class="qa">
+          <div class="q"><strong>Estou atuando como estrategista ou executora?</strong></div>
+          <div class="q"><strong>Minha presença trouxe clareza ou dependência da equipe?</strong></div>
+        </div>
+      </article>
+
+      <article class="card span-12">
+        <div class="section-title">
+          <h2>Aplicação hermética + inteligência emocional</h2>
+          <span class="tag">em todas as frequências</span>
+        </div>
+        <div class="principles">
+          <div class="principle">
+            <h4>Princípio da Polaridade</h4>
+            <p>Transmutar estados indesejáveis pelo polo oposto. Quando surgir medo, deslocar atenção para coragem operacional, preparação e ação concreta.</p>
+          </div>
+          <div class="principle">
+            <h4>Lei da Neutralização</h4>
+            <p>Não ser levada pelo pêndulo do ritmo emocional. Subir o ego para o plano superior e observar a emoção sem se fundir a ela.</p>
+          </div>
+          <div class="principle">
+            <h4>Autoconsciência</h4>
+            <p>Monitorar o próprio humor, gatilhos e impacto sobre os outros. Sem isso, a execução perde precisão e a liderança perde qualidade.</p>
+          </div>
+          <div class="principle">
+            <h4>Regulação aplicada</h4>
+            <p>Pausar antes de reagir, principalmente em momentos de atrito, sobrecarga ou sensação de injustiça. Clareza antes da resposta.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Sistema visual construído para sustentar rotina, evolução e presença estratégica.
+    </footer>
+  </div>
+</body>
+</html>
